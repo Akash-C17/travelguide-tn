@@ -19,13 +19,17 @@ const nav__links = [
     display: "Tours",
   },
   {
+    path: "/gallery",
+    display: "Gallery",
+  },
+  {
     path: "/blogs",
-    display: "Blogs"
-  }
+    display: "Guides",
+  },
 ];
 
 const Header = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false); // State to keep track of menu open/close
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const headerRef = useRef(null);
   const menuRef = useRef(null);
   const { user, dispatch } = useContext(AuthContext);
@@ -37,26 +41,24 @@ const Header = () => {
   };
 
   const stickyHeaderFunc = () => {
-    window.addEventListener("scroll", () => {
-      if (headerRef.current) {
-        if (
-          document.body.scrollTop > 80 ||
-          document.documentElement.scrollTop > 80
-        ) {
-          headerRef.current.classList?.add("sticky__header");
-        } else {
-          headerRef.current.classList?.remove("sticky__header");
-        }
+    if (headerRef.current) {
+      if (
+        document.body.scrollTop > 80 ||
+        document.documentElement.scrollTop > 80
+      ) {
+        headerRef.current.classList?.add("sticky__header");
+      } else {
+        headerRef.current.classList?.remove("sticky__header");
       }
-    });
+    }
   };
 
   useEffect(() => {
-    stickyHeaderFunc();
+    window.addEventListener("scroll", stickyHeaderFunc);
     return () => window.removeEventListener("scroll", stickyHeaderFunc);
-  });
+  }, []);
 
-  const toggleMenu = () => setIsMenuOpen(!isMenuOpen); // Toggle menu open/close state
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
 
   return (
     <header className="header" ref={headerRef}>
@@ -65,26 +67,27 @@ const Header = () => {
           <div className="nav__wrapper d-flex align-items-center justify-content-between">
             <div className="logo">
               <Link to="/">
-                <img src={logo} alt="" />
+                <img src={logo} alt="TamilNadu Guide" />
               </Link>
             </div>
-            {/*Menu start */}
-            <div className={`navigation ${isMenuOpen ? "show__menu" : ""}`} ref={menuRef} onClick={toggleMenu}>
+            <div
+              className={`navigation ${isMenuOpen ? "show__menu" : ""}`}
+              ref={menuRef}
+              onClick={toggleMenu}
+            >
               <ul className="menu d-flex align-items-center gap-5">
-                {nav__links.map((item, index) => {
-                  return (
-                    <li className="nav__item" key={index}>
-                      <NavLink
-                        to={item.path}
-                        className={(navClass) =>
-                          navClass.isActive ? "active__link" : ""
-                        }
-                      >
-                        {item.display}
-                      </NavLink>
-                    </li>
-                  );
-                })}
+                {nav__links.map((item, index) => (
+                  <li className="nav__item" key={index}>
+                    <NavLink
+                      to={item.path}
+                      className={(navClass) =>
+                        navClass.isActive ? "active__link" : ""
+                      }
+                    >
+                      {item.display}
+                    </NavLink>
+                  </li>
+                ))}
               </ul>
             </div>
 
@@ -113,15 +116,17 @@ const Header = () => {
               </div>
 
               <span className="mobile__menu" onClick={toggleMenu}>
-                {/* Use the icon class to render the close icon */}
-                {isMenuOpen ? <i className="ri-close-line"></i> : <i className="ri-menu-line"></i>}
+                {isMenuOpen ? (
+                  <i className="ri-close-line"></i>
+                ) : (
+                  <i className="ri-menu-line"></i>
+                )}
               </span>
             </div>
           </div>
         </Row>
       </Container>
     </header>
-    
   );
 };
 

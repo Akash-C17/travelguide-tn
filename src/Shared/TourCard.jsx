@@ -3,12 +3,12 @@ import { Card, CardBody } from "reactstrap";
 import { Link } from "react-router-dom";
 import "./Tourcard.css";
 import calculateAvgRating from "../utils/avgRating";
-import { useEffect } from "react";
 
 const TourCard = ({ tour }) => {
-  const { _id, title, city, photo, price, reviews } = tour;
+  const { _id, id, title, city, photo, price, reviews, category, featured } = tour;
+  const tourId = _id || id;
 
-  const { totalRating, avgRating } = calculateAvgRating(reviews);
+  const { totalRating, avgRating } = calculateAvgRating(reviews || []);
 
   const handleScrollToTop = () => {
     window.scrollTo({
@@ -17,25 +17,21 @@ const TourCard = ({ tour }) => {
     });
   };
 
-  useEffect(() => {
-    window.scrollTo(0, 0); 
-  }, []);
-
   return (
     <div className="tour__card">
       <Card>
         <div className="tour__img">
-        <Link to={`/tours/${_id}`}>
-              <div onClick={handleScrollToTop}>
-              <img src={photo} alt="tour" />
-              </div>
-            </Link>
-          <span>Featured</span>
+          <Link to={`/tours/${tourId}`}>
+            <div onClick={handleScrollToTop}>
+              <img src={photo} alt={title} />
+            </div>
+          </Link>
+          <span>{category || (featured ? "Featured" : "Tamil Nadu")}</span>
         </div>
         <CardBody>
           <div className="card__top d-flex align-items-center justify-content-between">
             <span className="tour__location d-flex align-items-center gap-1">
-              <i className="ri-map-pin-line">{city}</i>
+              <i className="ri-map-pin-line"></i> {city}
             </span>
             <span className="tour__rating d-flex align-items-center gap-1">
               <i className="ri-star-fill"></i>
@@ -43,25 +39,25 @@ const TourCard = ({ tour }) => {
               {totalRating === 0 ? (
                 <span>Not Rated</span>
               ) : (
-                <span>({reviews.length})</span>
+                <span>({reviews?.length || 0})</span>
               )}
             </span>
           </div>
 
           <h5 className="tour__title">
-            <Link to={`/tours/${_id}`}>
+            <Link to={`/tours/${tourId}`}>
               <div onClick={handleScrollToTop}>{title}</div>
             </Link>
           </h5>
           <div className="card__bottom d-flex align-items-center justify-content-between mt-3">
             <h5>
-              ${price}
-              <span>/Per Person</span>
+              ₹{price}
+              <span> / Per Person</span>
             </h5>
             <button className="btn booking__btn">
-              <Link to={`/tours/${_id}`}>
-                <div onClick={handleScrollToTop}>Book Now</div>
-              </Link>{" "}
+              <Link to={`/tours/${tourId}`}>
+                <div onClick={handleScrollToTop}>Book Guide</div>
+              </Link>
             </button>
           </div>
         </CardBody>

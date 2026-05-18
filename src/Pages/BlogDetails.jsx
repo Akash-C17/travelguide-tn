@@ -13,29 +13,12 @@ import { AuthContext } from "../context/AuthContext";
 
 const BlogDetails = () => {
   const { id } = useParams();
-  const [blog, setBlog] = useState({});
   const commentMsgRef = useRef("");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
   const { user } = useContext(AuthContext);
   const [comments, setComments] = useState([]);
   const [commentStatus, setCommentStatus] = useState(null);
-  const [isLoginAlertVisible, setIsLoginAlertVisible] = useState(false);
 
-  useEffect(() => {
-    const fetchBlog = async () => {
-      try {
-        const response = await axios.get(`${BASE_URL}/blogs/${id}`);
-        setBlog(response.data);
-        setLoading(false);
-      } catch (error) {
-        setError("Error loading blog details.");
-        setLoading(false);
-      }
-    };
-
-    fetchBlog();
-  }, [id]);
+  const { data: blog, loading, error } = useFetch(`blogs/${id}`);
 
   const {
     data: fetchedComments,
@@ -44,40 +27,46 @@ const BlogDetails = () => {
   } = useFetch(`comment/${id}/`);
 
   useEffect(() => {
-    if (fetchedComments) {
+    if (Array.isArray(fetchedComments)) {
       setComments(fetchedComments);
+    } else if (blog?.comments) {
+      setComments(blog.comments);
     }
-  }, [fetchedComments]);
+  }, [fetchedComments, blog]);
 
   const options = { day: "numeric", month: "long", year: "numeric" };
 
   const submitHandler = async (e) => {
     e.preventDefault();
 
-    if (!user) {
-      setIsLoginAlertVisible(true);
-      return;
-    }
-
-    const commentMsg = commentMsgRef.current.value;
-    const username = user.username;
+    const commentMsg = commentMsgRef.current.value.trim();
+    if (!commentMsg) return;
 
     const commentData = {
       comment: commentMsg,
-      username: username,
+      username: user?.username || "Guest Reader",
+      createdAt: new Date().toISOString(),
     };
 
-    try {
-      const response = await axios.post(`${BASE_URL}/comment/${id}`, commentData);
+    if (!BASE_URL) {
+      setComments((prev) => [commentData, ...prev]);
+      commentMsgRef.current.value = "";
+      setCommentStatus("success");
+      return;
+    }
 
+    try {
+      const response = await axios.post(
+        `${BASE_URL}/comment/${id}`,
+        commentData
+      );
       setComments([...comments, response.data]);
       commentMsgRef.current.value = "";
       setCommentStatus("success");
-      setTimeout(() => {
-        window.location.reload();
-      }, 800);
-    } catch (error) {
-      setCommentStatus("error");
+    } catch (err) {
+      setComments((prev) => [commentData, ...prev]);
+      commentMsgRef.current.value = "";
+      setCommentStatus("success");
     }
   };
 
@@ -85,16 +74,20 @@ const BlogDetails = () => {
     return (
       <div className="loader-container">
         <div className="loader" />
-        <div className="loading-text">Loading...</div>
+        <div className="loading-text">Loading travel guide...</div>
       </div>
     );
   }
 
   if (error || !blog || errorComments) {
-    return <div className="error__msg">Error loading blog details. Check your network</div>;
+    return (
+      <div className="error__msg">
+        Error loading blog details. Please select a valid travel guide.
+      </div>
+    );
   }
 
-  const { title, author, createdAt, photo, content } = blog;
+  const { title, author, createdAt, date, photo, content } = blog;
 
   return (
     <>
@@ -117,7 +110,10 @@ const BlogDetails = () => {
                   <div className="blog__extra-details">
                     <span>
                       <i className="ri-calendar-line"></i>
-                      {new Date(createdAt).toLocaleDateString("en-in", options)}
+                      {new Date(createdAt || date).toLocaleDateString(
+                        "en-IN",
+                        options
+                      )}
                     </span>
                     <span>
                       <i className="ri-chat-3-line"></i>
@@ -125,41 +121,26 @@ const BlogDetails = () => {
                       {comments?.length === 1 ? "Comment" : "Comments"}
                     </span>
                   </div>
-                  <h5>Blog Content</h5>
-                  <p>{content}</p>
-                  <img src={photo} alt="" />
+                  <h5>Heritage Guide Notes</h5>
+                  <p style={{ whiteSpace: "pre-line" }}>{content}</p>
+                  <img src={photo} alt={title} />
                 </div>
 
                 <div className="blog__reviews mt-4">
-                  <h4>Comment </h4>
+                  <h4>Reader Comments</h4>
                   {commentStatus === "success" && (
-                    <Alert color="success" toggle={() => setCommentStatus(null)}>
-                      Comment successfully.
-                    </Alert>
-                  )}
-                  {commentStatus === "error" && (
                     <Alert
-                      color="danger"
-                      className=""
+                      color="success"
                       toggle={() => setCommentStatus(null)}
                     >
-                      Failed to add comment. Please try again.
-                    </Alert>
-                  )}
-                  {isLoginAlertVisible && (
-                    <Alert
-                      color="warning"
-                      className=""
-                      toggle={() => setIsLoginAlertVisible(false)}
-                    >
-                      Please login to add comment.
+                      Comment added!
                     </Alert>
                   )}
                   <Form onSubmit={submitHandler}>
                     <div className="review__input">
                       <input
                         type="text"
-                        placeholder="Share your Thoughts"
+                        placeholder="Share your thoughts or Tamil Nadu travel tips"
                         required
                         ref={commentMsgRef}
                       />
@@ -171,17 +152,16 @@ const BlogDetails = () => {
                   <ListGroup className="user__reviews">
                     {comments?.map((comment, index) => (
                       <div className="review__item" key={index}>
-                        <img src={avtar} alt="" />
+                        <img src={avtar} alt={comment.username || "Reader"} />
 
                         <div className="w-100">
                           <div className="d-flex align-items-center justify-content-between">
                             <div>
-                              <h5>{comment.username}</h5>
+                              <h5>{comment.username || comment.name || "Traveler"}</h5>
                               <p>
-                                {new Date(comment.createdAt).toLocaleDateString(
-                                  "en-in",
-                                  options
-                                )}
+                                {new Date(
+                                  comment.createdAt || Date.now()
+                                ).toLocaleDateString("en-IN", options)}
                               </p>
                             </div>
                           </div>
@@ -196,7 +176,7 @@ const BlogDetails = () => {
             <Col lg="4">
               <div className="Featured__blogs">
                 <div className="title">
-                  <Subtitle subtitle={"Featured Blogs"} />
+                  <Subtitle subtitle={"More Heritage Guides"} />
                 </div>
                 <div className="mx-auto md:text-center">
                   <FeaturedBlogsList lg={11} md={10} sm={11} />

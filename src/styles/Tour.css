@@ -17,3 +17,27 @@
     color: #fff !important;
 }
 
+.tour__filter-tabs {
+    margin-bottom: 1rem;
+}
+
+.filter__tab-btn {
+    padding: 0.45rem 1.25rem;
+    border-radius: 999px;
+    border: 1px solid var(--secondary-color);
+    background: #fff;
+    color: var(--heading-color);
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter__tab-btn:hover {
+    background: #fff4e3;
+}
+
+.filter__tab-btn.active__filter {
+    background: var(--secondary-color);
+    color: #fff;
+}

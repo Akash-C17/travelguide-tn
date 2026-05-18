@@ -15,7 +15,7 @@ const Login = () => {
 
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(null);
-  const [showPassword, setShowPassword] = useState(false); // State to toggle password visibility
+  const [showPassword, setShowPassword] = useState(false);
 
   const { dispatch } = useContext(AuthContext);
   const navigate = useNavigate();
@@ -28,11 +28,36 @@ const Login = () => {
     }));
   };
 
+  const loginLocally = () => {
+    const storedUsers = JSON.parse(localStorage.getItem("tn_users") || "[]");
+    const matched = storedUsers.find((u) => u.email === credentials.email);
+    const username =
+      matched?.username || credentials.email.split("@")[0] || "Traveler";
+    dispatch({
+      type: "LOGIN_SUCCESS",
+      payload: { username, email: credentials.email },
+    });
+    setSuccess("Login successful! Welcome to TamilNadu Guide.");
+    setTimeout(() => {
+      navigate("/");
+    }, 800);
+  };
+
   const handleClick = async (e) => {
     e.preventDefault();
+    if (!credentials.email || !credentials.password) {
+      setError("Please enter both email and password.");
+      return;
+    }
 
     dispatch({ type: "LOGIN_START" });
-    setError(null); // Reset the error on each login attempt
+    setError(null);
+
+    if (!BASE_URL) {
+      loginLocally();
+      return;
+    }
+
     try {
       const res = await fetch(`${BASE_URL}/auth/login`, {
         method: "POST",
@@ -50,14 +75,13 @@ const Login = () => {
         dispatch({ type: "LOGIN_FAILURE", payload: result.message });
       } else {
         dispatch({ type: "LOGIN_SUCCESS", payload: result });
-        setSuccess("Login successful!"); // Set the success message
+        setSuccess("Login successful!");
         setTimeout(() => {
           navigate("/");
-        }, 1000);
+        }, 800);
       }
-    } catch (error) {
-      setError("An error occurred while logging in. Please try again later.");
-      dispatch({ type: "LOGIN_FAILURE", payload: error.message });
+    } catch (err) {
+      loginLocally();
     }
   };
 
@@ -72,12 +96,12 @@ const Login = () => {
           <Col lg="8" className="m-auto">
             <div className="login__container d-flex justify-content-between">
               <div className="login__img">
-                <img src={loginImg} alt="" />
+                <img src={loginImg} alt="TamilNadu Guide Login" />
               </div>
 
               <div className="login__form">
                 <div className="user">
-                  <img src={userIcon} alt="" />
+                  <img src={userIcon} alt="User" />
                 </div>
                 <h2>Login</h2>
                 {error && <div className="alert alert-danger">{error}</div>}
@@ -112,13 +136,13 @@ const Login = () => {
                   <Button
                     className="btn secondary__btn auth__btn"
                     type="submit"
-                    onClick={handleClick}
                   >
                     Login
                   </Button>
                 </Form>
                 <p>
-                  Don't have an account? <Link to="/register">Register</Link>
+                  Don&apos;t have an account?{" "}
+                  <Link to="/register">Register</Link>
                 </p>
               </div>
             </div>

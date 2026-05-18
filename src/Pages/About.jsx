@@ -1,43 +1,50 @@
 import React from "react";
 import { Container, Row, Col } from "reactstrap";
 import Subtitle from "../Shared/Subtitle";
-import '../styles/About.css';
-import worldImg from "../assets/images/world.png"
-import logo1 from "../assets/images/logo1.png"
+import "../styles/About.css";
+import worldImg from "../assets/images/world.png";
+import logo1 from "../assets/images/logo1.png";
 import Newsletter from "../Shared/Newsletter";
 import Contact from "./Contact";
 
 const About = () => {
   return (
-    <><section className="about">
-      <Container>
-        <Row>
-          <Col lg="6">
-            <div className="hero__content">
-              <div className="hero__subtitle d-flex align-items-center">
-                <Subtitle subtitle={"About Us"} />
-                <img src={worldImg} alt="" />
+    <>
+      <section className="about">
+        <Container>
+          <Row className="align-items-center">
+            <Col lg="6">
+              <div className="hero__content">
+                <div className="hero__subtitle d-flex align-items-center">
+                  <Subtitle subtitle={"About TamilNadu Guide"} />
+                  <img src={worldImg} alt="Tamil Nadu Guide" />
+                </div>
+                <h1>
+                  Preserving Heritage &amp; Guiding{" "}
+                  <span className="highlight">Unforgettable Journeys</span>
+                </h1>
+                <p>
+                  TamilNadu Guide connects curious travelers with certified
+                  historians, temple architecture storytellers, and regional
+                  route planners across Tamil Nadu. Whether you are exploring
+                  UNESCO Chola temples in Thanjavur, Pallava rock-cut monuments
+                  in Mamallapuram, or coastal memorials in Kanyakumari and
+                  Chennai, our guides deliver authentic cultural context,
+                  temple etiquette tips, and seamless local logistics.
+                </p>
               </div>
-              <h1>
-                Traveling Opens The Door To Creating{" "}
-                <span className="highlight">Memories</span>
-              </h1>
-              <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                Phasellus tempus massa vitae elit consectetur, ut convallis
-                massa ultricies. Duis hendrerit turpis quis tincidunt lobortis.
-                Nullam vel faucibus mauris.
-              </p>
-            </div>
-          </Col>
-          <div className="about__image d-flex align-items-center">
-            <img src={logo1} height={250} width={250} alt="" />
-          </div>
-        </Row>
-      </Container>
-    </section>
-    <Contact/>
-    <Newsletter /></>
+            </Col>
+            <Col lg="6">
+              <div className="about__image d-flex align-items-center justify-content-center">
+                <img src={logo1} height={260} width={260} alt="TamilNadu Guide Emblem" />
+              </div>
+            </Col>
+          </Row>
+        </Container>
+      </section>
+      <Contact />
+      <Newsletter />
+    </>
   );
 };
 

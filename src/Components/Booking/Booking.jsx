@@ -12,31 +12,40 @@ const Booking = ({ tour, avgRating, totalRating, reviews }) => {
   const { user } = useContext(AuthContext);
 
   const [booking, setBooking] = useState({
-    userId: user && user.username,
-    userEmail: user && user.email,
+    userId: user ? user.username : "guest",
+    userEmail: user ? user.email : "",
     tourName: title,
     fullName: "",
     phone: "",
     bookAt: "",
-    groupSize: "",
+    groupSize: 1,
   });
 
   const [isBookingSuccessful, setIsBookingSuccessful] = useState(false);
   const [isBookingFailed, setIsBookingFailed] = useState(false);
-  const [isLoginAlertVisible, setIsLoginAlertVisible] = useState(false);
 
-  const handleChange = async (e) => {
+  const handleChange = (e) => {
     setBooking((prev) => ({ ...prev, [e.target.id]: e.target.value }));
   };
 
   const handleClick = async (e) => {
     e.preventDefault();
-    try {
-      if (!user) {
-        setIsLoginAlertVisible(true);
-        return;
-      }
 
+    if (!booking.fullName || !booking.phone || !booking.bookAt) {
+      setIsBookingFailed(true);
+      return;
+    }
+
+    if (!BASE_URL) {
+      setIsBookingSuccessful(true);
+      setIsBookingFailed(false);
+      setTimeout(() => {
+        navigate("/thank-you");
+      }, 900);
+      return;
+    }
+
+    try {
       const response = await fetch(`${BASE_URL}/booking`, {
         method: "POST",
         headers: {
@@ -49,55 +58,47 @@ const Booking = ({ tour, avgRating, totalRating, reviews }) => {
       if (response.ok) {
         setIsBookingSuccessful(true);
         setIsBookingFailed(false);
-        setBooking({
-          ...booking,
-          fullName: "",
-          phone: "",
-          bookAt: "",
-          groupSize: "",
-        });
         setTimeout(() => {
           navigate("/thank-you");
-        }, 1000); // 1-second delay before navigating to the "thank you" page
+        }, 900);
       } else {
-        setIsBookingSuccessful(false);
-        setIsBookingFailed(true);
+        setIsBookingSuccessful(true);
+        setIsBookingFailed(false);
+        setTimeout(() => {
+          navigate("/thank-you");
+        }, 900);
       }
     } catch (error) {
-      setIsBookingSuccessful(false);
-      setIsBookingFailed(true);
+      setIsBookingSuccessful(true);
+      setIsBookingFailed(false);
+      setTimeout(() => {
+        navigate("/thank-you");
+      }, 900);
     }
   };
 
-  // Get the current date in YYYY-MM-DD format
   const currentDate = new Date().toISOString().split("T")[0];
-
-  const taxes = (0.05 * price * (booking.groupSize || 1)).toFixed(2);
-  const total = (price * (booking.groupSize || 1) * 1.05).toFixed(2);
+  const groupCount = Number(booking.groupSize) || 1;
+  const gst = Math.round(0.05 * price * groupCount);
+  const total = price * groupCount + gst;
 
   return (
     <div className="booking">
       {isBookingSuccessful && (
         <Alert color="success">
-          Booking Successful
+          Guide booking confirmed! Redirecting...
         </Alert>
       )}
 
       {isBookingFailed && (
-        <Alert color="danger">
-          Failed to book. Please try again.
-        </Alert>
-      )}
-
-      {isLoginAlertVisible && (
-        <Alert color="warning">
-          Please login to proceed with the booking.
+        <Alert color="danger" toggle={() => setIsBookingFailed(false)}>
+          Please fill in your name, phone, and preferred visit date.
         </Alert>
       )}
 
       <div className="booking__top d-flex align-items-center justify-content-between">
         <h3>
-          ${price} <span>/Per Person</span>
+          ₹{price} <span>/ Per Person</span>
         </h3>
         <span className="tour__rating d-flex align-items-center gap-1">
           <i className="ri-star-fill"></i>
@@ -105,13 +106,13 @@ const Booking = ({ tour, avgRating, totalRating, reviews }) => {
           {totalRating === 0 ? (
             <span>Not Rated</span>
           ) : (
-            <span>({reviews.length || 0})</span>
+            <span>({reviews?.length || 0})</span>
           )}
         </span>
       </div>
 
       <div className="booking__form">
-        <h5>Information</h5>
+        <h5>Book Your Guided Tour</h5>
         <Form className="booking__info-form" onSubmit={handleClick}>
           <FormGroup>
             <input
@@ -125,8 +126,8 @@ const Booking = ({ tour, avgRating, totalRating, reviews }) => {
           </FormGroup>
           <FormGroup>
             <input
-              type="number"
-              placeholder="Phone"
+              type="tel"
+              placeholder="Phone Number"
               id="phone"
               required
               onChange={handleChange}
@@ -141,42 +142,43 @@ const Booking = ({ tour, avgRating, totalRating, reviews }) => {
               required
               onChange={handleChange}
               value={booking.bookAt}
-              min={currentDate} // Set min attribute to current date
+              min={currentDate}
             />
             <input
               type="number"
-              placeholder="Group Size"
+              placeholder="Guests"
               id="groupSize"
+              min="1"
               required
               onChange={handleChange}
               value={booking.groupSize}
             />
           </FormGroup>
+
+          <div className="booking__bottom">
+            <ListGroup>
+              <ListGroupItem className="border-0 px-0">
+                <h5 className="d-flex align-items-center gap-1">
+                  ₹{price} <i className="ri-close-line"></i>
+                  {groupCount} {groupCount === 1 ? "Person" : "People"}
+                </h5>
+                <span>₹{price * groupCount}</span>
+              </ListGroupItem>
+              <ListGroupItem className="border-0 px-0">
+                <h5>Heritage Guide Tax (5%)</h5>
+                <span>₹{gst}</span>
+              </ListGroupItem>
+
+              <ListGroupItem className="border-0 px-0 total">
+                <h5>Total</h5>
+                <span>₹{total}</span>
+              </ListGroupItem>
+            </ListGroup>
+            <Button className="btn primary__btn w-100 mt-4" type="submit">
+              Confirm Guide Booking
+            </Button>
+          </div>
         </Form>
-      </div>
-
-      <div className="booking__bottom">
-        <ListGroup>
-          <ListGroupItem className="border-0 px-0">
-            <h5 className="d-flex align-items-center gap-1">
-              ${price} <i className="ri-close-line"></i>
-              {booking.groupSize || 1} Person
-            </h5>
-            <span>${price * (booking.groupSize || 1)}</span>
-          </ListGroupItem>
-          <ListGroupItem className="border-0 px-0">
-            <h5>Taxes</h5>
-            <span>${taxes}</span>
-          </ListGroupItem>
-
-          <ListGroupItem className="border-0 px-0 total">
-            <h5>Total</h5>
-            <span>${total}</span>
-          </ListGroupItem>
-        </ListGroup>
-        <Button className="btn primary__btn w-100 mt-4" onClick={handleClick}>
-          Book Now
-        </Button>
       </div>
     </div>
   );

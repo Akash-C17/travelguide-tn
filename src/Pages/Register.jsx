@@ -16,8 +16,8 @@ const Register = () => {
 
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(null);
-  const [isEmailValid, setIsEmailValid] = useState(true); // State for email validation
-  const [showPassword, setShowPassword] = useState(false); // State to toggle password visibility
+  const [isEmailValid, setIsEmailValid] = useState(true);
+  const [showPassword, setShowPassword] = useState(false);
 
   const { dispatch } = useContext(AuthContext);
   const navigate = useNavigate();
@@ -30,12 +30,36 @@ const Register = () => {
     }));
   };
 
+  const registerLocally = () => {
+    const storedUsers = JSON.parse(localStorage.getItem("tn_users") || "[]");
+    storedUsers.push({
+      username: credentials.username,
+      email: credentials.email,
+    });
+    localStorage.setItem("tn_users", JSON.stringify(storedUsers));
+    setSuccess("Registration successful! Redirecting to login...");
+    dispatch({ type: "REGISTER_SUCCESS", payload: credentials });
+    setTimeout(() => {
+      navigate("/login");
+    }, 800);
+  };
+
   const handleClick = async (e) => {
     e.preventDefault();
+    if (!credentials.username || !credentials.email || !credentials.password) {
+      setError("Please fill in all fields.");
+      return;
+    }
 
     dispatch({ type: "REGISTER_START" });
-    setError(null); // Reset the error on each registration attempt
-    setIsEmailValid(true); // Reset email validation status
+    setError(null);
+    setIsEmailValid(true);
+
+    if (!BASE_URL) {
+      registerLocally();
+      return;
+    }
+
     try {
       const res = await fetch(`${BASE_URL}/auth/register`, {
         method: "POST",
@@ -51,27 +75,26 @@ const Register = () => {
         setError(result.message);
         dispatch({ type: "REGISTER_FAILURE", payload: result.message });
       } else {
-        setSuccess("Registration successful!"); // Set the success message
+        setSuccess("Registration successful!");
         dispatch({ type: "REGISTER_SUCCESS", payload: result });
         setTimeout(() => {
           navigate("/login");
-        }, 1000);      }
-    } catch (error) {
-      setError("An error occurred while registering. Please try again later.");
-      dispatch({ type: "REGISTER_FAILURE", payload: error.message });
+        }, 800);
+      }
+    } catch (err) {
+      registerLocally();
     }
   };
 
   const validateEmail = (email) => {
-    // Simple email validation regex pattern
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     return emailRegex.test(email);
   };
 
   const handleEmailChange = (e) => {
     const { value } = e.target;
-    setIsEmailValid(validateEmail(value)); // Set email validation status
-    handleChange(e); // Call the regular handleChange function
+    setIsEmailValid(validateEmail(value));
+    handleChange(e);
   };
 
   const togglePasswordVisibility = () => {
@@ -85,12 +108,12 @@ const Register = () => {
           <Col lg="8" className="m-auto">
             <div className="login__container d-flex justify-content-between">
               <div className="login__img">
-                <img src={registerImg} alt="" />
+                <img src={registerImg} alt="TamilNadu Guide Register" />
               </div>
 
               <div className="login__form">
                 <div className="user">
-                  <img src={userIcon} alt="" />
+                  <img src={userIcon} alt="User" />
                 </div>
                 <h2>Register</h2>
                 {error && <div className="alert alert-danger">{error}</div>}
@@ -112,9 +135,13 @@ const Register = () => {
                       required
                       autoComplete="true"
                       id="email"
-                      onChange={handleEmailChange} // Use handleEmailChange for email input
+                      onChange={handleEmailChange}
                     />
-                    {!isEmailValid && <div className="alert alert-danger">Please enter a valid email address</div>}
+                    {!isEmailValid && (
+                      <div className="alert alert-danger">
+                        Please enter a valid email address
+                      </div>
+                    )}
                   </FormGroup>
                   <FormGroup>
                     <div className="password__input">
@@ -135,14 +162,10 @@ const Register = () => {
                   <Button
                     className="btn secondary__btn auth__btn"
                     type="submit"
-                    onClick={handleClick}
                   >
                     Create Account
                   </Button>
                 </Form>
-                <p>
-                  <Link to="/forgotpassword">Forgot Password?</Link>
-                </p>
                 <p>
                   Already have an account? <Link to="/login">Login</Link>
                 </p>

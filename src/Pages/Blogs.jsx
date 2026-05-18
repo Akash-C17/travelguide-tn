@@ -1,65 +1,49 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import CommonSection from "../Shared/CommonSection";
 import "../styles/Tour.css";
 import Newsletter from "../Shared/Newsletter";
 import { Container, Row, Col } from "reactstrap";
 import BlogCard from "../Shared/BlogCard";
-import axios from "axios";
-import { BASE_URL } from "../utils/config";
+import useFetch from "../hooks/useFetch";
 
 const Blogs = () => {
-  const [blogs, setBlogs] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [ error, setError]=useState(null);
+  const { data: blogs, loading, error } = useFetch("blogs");
 
-  useEffect(() => {
-    // Fetch blogs data from the API
-    const fetchBlogs = async () => {
-      try {
-        const response = await axios.get(`${BASE_URL}/blogs`);
-        setBlogs(response.data);
-        setLoading(false);
-      } catch (error) {
-        setLoading(false);
-        setError(true);
-      }
-    };
-
-    fetchBlogs();
-  }, []);
-
-  if (loading ) {
+  if (loading) {
     return (
       <div className="loader-container">
         <div className="loader" />
-        <div className="loading-text">Loading...</div>
+        <div className="loading-text">Loading travel guides...</div>
       </div>
     );
   }
 
   if (error) {
-    return <div className="error__msg">Error loading blog details. Check your network</div>;
+    return (
+      <div className="error__msg">
+        Error loading travel guides. Check your network.
+      </div>
+    );
   }
-
 
   return (
     <div>
-      <CommonSection title={"All blogs"} />
+      <CommonSection title={"Tamil Nadu Travel Guides & Stories"} />
       <section className="mt-4">
         <Container>
           <Row>
-            {loading ? (
-              <div className="loader-container">
-                <div className="loader" />
-                <div className="loading-text">Loading...</div>
-              </div>
-            ) : (
+            {Array.isArray(blogs) &&
               blogs.map((blog) => (
-                <Col lg="4" md="6" sm="6" className="mb-4" key={blog._id}>
+                <Col
+                  lg="4"
+                  md="6"
+                  sm="6"
+                  className="mb-4"
+                  key={blog._id || blog.id}
+                >
                   <BlogCard blog={blog} />
                 </Col>
-              ))
-            )}
+              ))}
           </Row>
         </Container>
       </section>

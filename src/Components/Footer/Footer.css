@@ -4,7 +4,8 @@
 }
 
 .footer .logo img {
-    width: 50%;
+    height: 54px;
+    width: auto;
     margin-bottom: 1rem;
 }
 
@@ -26,7 +27,7 @@
 .footer__quick-links li a{
     text-decoration: none;
     color: var(--text-color);
-    font-size: 1.1rem;
+    font-size: 1rem;
 }
 
 .footer__quick-links h6 span i{
@@ -36,7 +37,7 @@
 
 .copyright{
     color: var(--text-color);
-    font-size: 1.1rem;
+    font-size: 1rem;
 }
 
 .copyright a{
@@ -47,7 +48,3 @@
 .copyright a:hover{
     color: var(--primary-color);
 }
-
-
-
-

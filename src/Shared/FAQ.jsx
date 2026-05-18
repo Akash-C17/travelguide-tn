@@ -1,72 +1,80 @@
-import React, { useState } from 'react';
-import './FAQ.css';
-import { Container, Row, Col } from 'reactstrap';
-import Newsletter from './Newsletter';
+import React, { useState } from "react";
+import "./FAQ.css";
+import { Container, Row, Col } from "reactstrap";
+import Newsletter from "./Newsletter";
 
 const FAQ = () => {
   const faqData = [
     {
-      question: 'What is the best time to visit this destination?',
+      question: "What is the best season to visit Tamil Nadu temples and monuments?",
       answer:
-        'The best time to visit this destination is during the months of [insert best months here]. The weather is pleasant, and you can enjoy various outdoor activities without extreme heat or cold.',
+        "October to March is ideal across Tamil Nadu, offering pleasant coastal breezes in Mahabalipuram and Kanyakumari and comfortable mornings for Madurai, Thanjavur, and Rameswaram temple walks.",
     },
     {
-      question: 'How do I book a tour package?',
+      question: "Is there a dress code for major Tamil Nadu temples?",
       answer:
-        'Booking a tour package is simple. You can either visit our website and book online, or you can contact our customer support team and they will assist you with the booking process.',
+        "Yes. Traditional or modest attire covering shoulders and knees is recommended at Meenakshi Amman Temple, Ramanathaswamy Temple, and Kapaleeshwarar Temple. Footwear must be left at designated temple stands.",
     },
     {
-      question: 'Are there any special discounts for group bookings?',
+      question: "How do Vivekananda Rock Memorial and Thiruvalluvar Statue ferries work?",
       answer:
-        'Yes, we offer special discounts for group bookings. If you are planning to travel with a group, please get in touch with our customer support team to avail of group discounts.',
+        "Poompuhar Shipping Corporation ferries operate from Kanyakumari pier between 8:00 AM and 4:00 PM (weather permitting). Our local guides coordinate queue timing and memorial entry passes.",
     },
     {
-      question: 'What kind of accommodations do you provide?',
+      question: "Can we combine temples, monuments, and memorials in one custom circuit?",
       answer:
-        'We provide a range of accommodations, including luxury hotels, budget-friendly guesthouses, and cozy homestays. You can choose the type of accommodation that suits your preferences and budget.',
+        "Yes! Popular circuits include Chennai – Mahabalipuram – Chidambaram – Thanjavur – Madurai – Rameswaram – Kanyakumari, tailored for 3-day, 5-day, or 8-day heritage itineraries.",
     },
     {
-      question: 'Do you offer travel insurance?',
+      question: "Are ASI monument tickets included or guided at Mahabalipuram and Gingee Fort?",
       answer:
-        'Yes, we offer travel insurance for our customers. Travel insurance provides coverage for medical emergencies, trip cancellations, lost baggage, and other unforeseen events during your journey.',
+        "Our certified heritage guides help you book ASI composite passes online at Shore Temple, Pancha Rathas, and Gingee Fort to skip ticket counter delays.",
     },
   ];
 
-  // State to keep track of which question's answer to show/hide
-  const [activeQuestion, setActiveQuestion] = useState(null);
+  const [activeQuestion, setActiveQuestion] = useState(0);
 
   const toggleQuestion = (index) => {
-    if (activeQuestion === index) {
-      setActiveQuestion(null);
-    } else {
-      setActiveQuestion(index);
-    }
+    setActiveQuestion((prev) => (prev === index ? null : index));
   };
 
   return (
-    <><section>
-          <Container>
-              <Row>
-                  <Col>
-                      <h2 className="text-center">Frequently Asked Questions</h2>
-                      <div className="faq__wrapper">
-                          {faqData.map((item, index) => (
-                              <div
-                                  className={`faq__item ${activeQuestion === index ? 'active' : ''}`}
-                                  key={index}
-                                  onClick={() => toggleQuestion(index)}
-                              >
-                                  <div className="faq__question">
-                                      <h4>{item.question} <span>{activeQuestion === index ? <i className="ri-arrow-drop-up-line"></i> : <i className="ri-arrow-drop-down-line"></i>}</span>
-                                      </h4>
-                                  </div>
-                                  {activeQuestion === index && <p>{item.answer}</p>}
-                              </div>
-                          ))}
-                      </div>
-                  </Col>
-              </Row>
-          </Container>
+    <>
+      <section>
+        <Container>
+          <Row>
+            <Col>
+              <h2 className="text-center">
+                Tamil Nadu Travel Guide — Frequently Asked Questions
+              </h2>
+              <div className="faq__wrapper">
+                {faqData.map((item, index) => (
+                  <div
+                    className={`faq__item ${
+                      activeQuestion === index ? "active" : ""
+                    }`}
+                    key={index}
+                    onClick={() => toggleQuestion(index)}
+                  >
+                    <div className="faq__question">
+                      <h4>
+                        {item.question}{" "}
+                        <span>
+                          {activeQuestion === index ? (
+                            <i className="ri-arrow-drop-up-line"></i>
+                          ) : (
+                            <i className="ri-arrow-drop-down-line"></i>
+                          )}
+                        </span>
+                      </h4>
+                    </div>
+                    {activeQuestion === index && <p>{item.answer}</p>}
+                  </div>
+                ))}
+              </div>
+            </Col>
+          </Row>
+        </Container>
       </section>
       <Newsletter />
     </>

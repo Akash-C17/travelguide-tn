@@ -1,11 +1,14 @@
 .tour__img img{
     width: 100%;
+    height: 210px;
+    object-fit: cover;
     border-radius: 5px 5px 0 0;
 }
 
 .card{
     border:none !important;
     box-shadow: rgba(220, 178, 178, 0.2) 0px 18px 50px -10px;
+    height: 100%;
 }
 
 .tour__img{
@@ -18,10 +21,12 @@
     right: 0;
     background: var(--primary-color);
     color: #fff;
-    padding: 0.2rem 0.4rem;
+    padding: 0.2rem 0.6rem;
     height: max-content;
     width: max-content;
-    border-radius: 3px 0 0 0;
+    border-radius: 5px 0 0 0;
+    font-size: 0.8rem;
+    font-weight: 600;
     z-index: 10;
 }
 
@@ -53,6 +58,7 @@
     margin-top: 1rem;
     font-size: 1rem;
     cursor: pointer;
+    min-height: 2.6rem;
 }
 
 .tour__title a{
@@ -79,7 +85,7 @@
 .booking__btn{
     background: var(--secondary-color) !important;
     cursor: pointer;
-    padding: 0.2rem .5rem !important;
+    padding: 0.25rem .7rem !important;
 }
 
 .booking__btn a{
@@ -102,14 +108,10 @@
     }
 
     .booking__btn{
-        padding: 0.2 0.5rem !important;
+        padding: 0.2rem 0.5rem !important;
     }
 
     .tour__location, .tour__rating{
         font-size: 1rem;
     }
-
 }
-
-
-

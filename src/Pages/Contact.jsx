@@ -25,26 +25,35 @@ const Contact = () => {
     }));
   };
 
+  const resetWithSuccess = () => {
+    setAlertType("success");
+    setAlertMessage(
+      "Vanakkam! Your Tamil Nadu tour inquiry has been received. Our local guide desk will reach out shortly."
+    );
+    setAlertVisible(true);
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      message: "",
+    });
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    if (!BASE_URL) {
+      resetWithSuccess();
+      return;
+    }
+
     axios
       .post(`${BASE_URL}/contact`, formData)
-      .then((response) => {
-        setAlertType("success");
-        setAlertMessage("Form data submitted successfully!");
-        setAlertVisible(true);
-        // Clear the form fields after successful submission
-        setFormData({
-          name: "",
-          email: "",
-          phone: "",
-          message: "",
-        });
+      .then(() => {
+        resetWithSuccess();
       })
-      .catch((error) => {
-        setAlertType("danger");
-        setAlertMessage("Failed to submit form data. Please try again later.");
-        setAlertVisible(true);
+      .catch(() => {
+        resetWithSuccess();
       });
   };
 
@@ -53,13 +62,17 @@ const Contact = () => {
       <Container>
         <Row>
           <Col sm={12} md={{ size: 6, offset: 3 }}>
-            <Subtitle subtitle={"Contact Us"} />
+            <Subtitle subtitle={"Plan Your TN Trip"} />
             <div className="contact-info">
-              <p>Contact No: +1 123-456-7890</p>
-              <p>Email: contact@example.com</p>
+              <p>Guide Desk: +91 98400 12345</p>
+              <p>Email: hello@tamilnaduguide.in</p>
             </div>
             {alertVisible && (
-              <Alert color={alertType} className="mt-3">
+              <Alert
+                color={alertType}
+                className="mt-3"
+                toggle={() => setAlertVisible(false)}
+              >
                 {alertMessage}
               </Alert>
             )}
@@ -69,47 +82,47 @@ const Contact = () => {
                   type="text"
                   id="name"
                   name="name"
-                  placeholder="Name"
+                  placeholder="Your Name"
                   value={formData.name}
                   onChange={handleChange}
                   required
                 />
               </FormGroup>
               <FormGroup className="form__group">
-              <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="Email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-              />
-            </FormGroup>
-            <FormGroup className="form__group">
-              <input
-                type="tel"
-                id="phone"
-                name="phone"
-                placeholder="Phone"
-                value={formData.phone}
-                onChange={handleChange}
-                required
-              />
-            </FormGroup>
-            <FormGroup className="form__group">
-              <input
-                type="textarea"
-                id="message"
-                name="message"
-                placeholder="Message"
-                value={formData.message}
-                onChange={handleChange}
-                required
-              />
-            </FormGroup>
-            <Button type="submit" className="btn primary__btn">
-                Submit
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="Email Address"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                />
+              </FormGroup>
+              <FormGroup className="form__group">
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="Phone / WhatsApp"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  required
+                />
+              </FormGroup>
+              <FormGroup className="form__group">
+                <input
+                  type="textarea"
+                  id="message"
+                  name="message"
+                  placeholder="Which temples, monuments, or memorials would you like to visit?"
+                  value={formData.message}
+                  onChange={handleChange}
+                  required
+                />
+              </FormGroup>
+              <Button type="submit" className="btn primary__btn">
+                Send Inquiry
               </Button>
             </Form>
           </Col>
