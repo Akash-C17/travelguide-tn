@@ -2,6 +2,7 @@
   "name": "tamilnadu-travel-guide",
   "version": "0.1.0",
   "private": true,
+  "homepage": "https://akash-c17.github.io/travelguide-tn",
   "dependencies": {
     "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
     "@testing-library/jest-dom": "^5.16.5",
@@ -24,7 +25,7 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "predeploy": "yarn run build",
+    "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
     "serve": "react-scripts start",
     "build": "react-scripts build",
