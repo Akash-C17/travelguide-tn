@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/travelguide-tn/static/css/main.a0cb950f.css",
-    "main.js": "/travelguide-tn/static/js/main.a92ee267.js",
+    "main.css": "/travelguide-tn/static/css/main.b879ad35.css",
+    "main.js": "/travelguide-tn/static/js/main.88aedef1.js",
     "static/media/remixicon.svg?t=1590207869815": "/travelguide-tn/static/media/remixicon.9cedd2150922ead84869.svg",
     "static/media/avatar.jpg": "/travelguide-tn/static/media/avatar.d2bc640f077b3e64e09a.jpg",
     "static/media/gallery-09.jpg": "/travelguide-tn/static/media/gallery-09.e967c1a742be750b204f.jpg",
@@ -47,11 +47,11 @@
     "static/media/slick.ttf": "/travelguide-tn/static/media/slick.c94f7671dcc99dce43e2.ttf",
     "static/media/slick.woff": "/travelguide-tn/static/media/slick.295183786cd8a1389865.woff",
     "index.html": "/travelguide-tn/index.html",
-    "main.a0cb950f.css.map": "/travelguide-tn/static/css/main.a0cb950f.css.map",
-    "main.a92ee267.js.map": "/travelguide-tn/static/js/main.a92ee267.js.map"
+    "main.b879ad35.css.map": "/travelguide-tn/static/css/main.b879ad35.css.map",
+    "main.88aedef1.js.map": "/travelguide-tn/static/js/main.88aedef1.js.map"
   },
   "entrypoints": [
-    "static/css/main.a0cb950f.css",
-    "static/js/main.a92ee267.js"
+    "static/css/main.b879ad35.css",
+    "static/js/main.88aedef1.js"
   ]
 }
