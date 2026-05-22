@@ -1,58 +1,89 @@
 .about {
-    padding: 80px 0;
-    background-color: #f8f8f8;
-  }
-  
-  .container {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 0 15px;
-  }
-  
-  .sectionTitle {
-    text-align: center;
-    font-size: 28px;
-    font-weight: 700;
-    margin-bottom: 30px;
-  }
-  
-  .aboutContent {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  
-  .aboutText {
-    flex: 1;
-  }
-  
-  .aboutHeading {
-    font-size: 24px;
-    font-weight: 600;
-    margin-bottom: 15px;
-  }
-  
-  .aboutDescription {
-    font-size: 16px;
-    line-height: 1.6;
-  }
-  
-  .about__image {
-    flex: 1;
-    text-align: center;
-    margin-left: 8rem;
-  }
+  padding: 80px 0;
+  background-color: #f8f8f8;
+}
 
-  .about__image{
-    mix-blend-mode: multiply;
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.sectionTitle {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.aboutContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.aboutText {
+  flex: 1;
+}
+
+.aboutHeading {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.aboutDescription {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.about__image {
+  flex: 1;
+  text-align: center;
+  margin-left: 8rem;
+  mix-blend-mode: multiply;
   filter: contrast(1);
-  }
-  
+}
+
+.about__pillar-card {
+  background: #fff;
+  border: 1px solid #f0dfc8;
+  border-radius: 12px;
+  padding: 1.5rem;
+  height: 100%;
+  box-shadow: 0 10px 28px -18px rgba(11, 39, 39, 0.25);
+}
+
+.about__pillar-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--secondary-color);
+  color: #fff;
+  font-size: 1.25rem;
+  margin-bottom: 0.9rem;
+}
+
+.about__pillar-card h5 {
+  font-size: 1.08rem;
+  font-weight: 600;
+  margin-bottom: 0.55rem;
+}
+
+.about__pillar-card p {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--text-color);
+  margin-bottom: 0;
+}
+
 @media only screen and (max-width: 576px) {
-    .about__image{
-      margin: auto;
-      text-align: center;
-      align-items: center;
-    }
+  .about__image {
+    margin: auto;
+    text-align: center;
+    align-items: center;
   }
-  
+}
